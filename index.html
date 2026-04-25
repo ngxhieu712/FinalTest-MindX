@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NguyenTrungHieu-FinalTest</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel = "stylesheet" href = "styles.css">
+</head>
+<body>
+    <button class = "button playing bg-red-700" id ="button">Bắt đầu</button> 
+    <p id = "notice"></p>
+    <div class = "content flex ">
+        <div class ="grid">
+            
+        </div>
+        <div class = "sideBar flex flex-col items-center">
+            <div class = "timer bg-green-100 flex flex-col">
+                <p>Đồng Hồ</p>
+                <p id = "clock">00:00</p>
+            </div>
+            <div class = "tutorial flex flex-col items-center bg-gray-100">
+                <p>Hướng dẫn di chuyển</p>
+                <div class = "move-tutorial flex flex-col justify-center items-center">
+                    <p class = "button-tutorial self-center">W</p>
+                    <div class = "flex justify-center">
+                    <p class = "button-tutorial">A</p>
+                    <p class = "button-tutorial">S</p>
+                    <p class = "button-tutorial">D</p>
+                    </div>
+                </div>
+                <div class = "move-tutorial flex flex-col justify-center items-center">
+                    <p class = "button-tutorial self-center">⬆️</p>
+                    <div class = "flex justify-center">
+                    <p class = "button-tutorial">⬅️</p>
+                    <p class = "button-tutorial">⬇️</p>
+                    <p class = "button-tutorial">➡️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class = "history flex flex-col bg-gray-100">
+        <p>Lịch sử lượt chơi</p>
+        <table border ="1" class = "roundcontainer flex flex-col justify-center">
+            <tr class = "round">
+                <th><p>Round #</p></th>
+                <th><p>Bước đi</p></th>
+                <th><p>Thời gian</p></th>
+            </tr>
+        </table>
+        <table border ="1" class = "roundcontainer flex flex-col justify-center" id = "rounds">
+        </table>
+    </div>
+</body>
+<script src ="index.js"></script>
+</html>
