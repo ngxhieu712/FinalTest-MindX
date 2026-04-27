@@ -13,21 +13,6 @@ const numbers = [
   { number: "", bgColor: "bg-black-500", textColor: "black" },
 ];
 
-//random mảng
-// let shuffled = [
-//   { number: 1, bgColor: "bg-cyan-100", textColor: "text-cyan-500" },
-//   { number: 2, bgColor: "bg-red-100", textColor: "text-red-500" },
-//   { number: 3, bgColor: "bg-blue-100", textColor: "text-blue-500" },
-//   { number: 4, bgColor: "bg-purple-100", textColor: "text-purple-500" },
-//   { number: 5, bgColor: "bg-lime-100", textColor: "text-lime-500" },
-//   { number: 6, bgColor: "bg-yellow-100", textColor: "text-yellow-500" },
-//   { number: 7, bgColor: "bg-pink-100", textColor: "text-pink-500" },
-//   { number: 8, bgColor: "bg-indigo-100", textColor: "text-indigo-500" },
-//   { number: 9, bgColor: "bg-gray-100", textColor: "text-gray-500" },
-//   { number: 10, bgColor: "bg-emerald-100", textColor: "text-emerald-500" },
-//   { number: 11, bgColor: "bg-amber-100", textColor: "text-amber-500" },
-//   { number: "", bgColor: "bg-black-500", textColor: "black" },
-// ];
 
 let shuffled = [
   { number: 1, bgColor: "bg-cyan-100", textColor: "text-cyan-500" },
@@ -40,26 +25,50 @@ let shuffled = [
   { number: 8, bgColor: "bg-indigo-100", textColor: "text-indigo-500" },
   { number: 9, bgColor: "bg-gray-100", textColor: "text-gray-500" },
   { number: 10, bgColor: "bg-emerald-100", textColor: "text-emerald-500" },
-  { number: "", bgColor: "bg-black-500", textColor: "black" },
   { number: 11, bgColor: "bg-amber-100", textColor: "text-amber-500" },
+  { number: "", bgColor: "bg-black-500", textColor: "black" },
 ];
 
 //tạo mảng lưu thông tin các round
 let save = [];
 let order = 0;
 
+//random mảng
+let blackId = numbers.length-1;
+
 function shuffle() {
-  for (let i = 0; i < numbers.length; i++) {
-    const random = Math.floor(Math.random() * (numbers.length - 1));
-    const temp = shuffled[i];
-    shuffled[i] = shuffled[random];
-    shuffled[random] = temp;
+  for (let i = 0; i < 1000; i++) {
+    const random = Math.floor(Math.random() * 4);
+    if (random === 0) {
+    if (blackId < 8) {
+      switchBlack(blackId + 4);
+      blackId = blackId + 4;
+      //console.log(blackId);
+    }
+  } else if (random === 1) {
+    if (blackId > 3) {
+      switchBlack(blackId - 4);
+      blackId = blackId - 4;
+      //console.log(blackId);
+    }
+  } else if (random === 2) {
+    if (blackId % 4 != 0) {
+      switchBlack(blackId - 1);
+      blackId = blackId - 1;
+      //console.log(blackId);
+    }
+  } else if (random === 3) {
+    if (blackId % 4 != 3) {
+      switchBlack(blackId + 1);
+      blackId = blackId + 1;
+      //console.log(blackId);
+    }
+  }
   }
 }
-for (let i = 0; i < numbers.length;i++){
-    shuffle();
-}
-// gọi 100 lần
+
+shuffle();
+// trộn 100 lần
 // console.log(shuffled);
 
 //tạo thông tin các round
@@ -96,7 +105,6 @@ function renderTimer(time) {
 renderInit();
 
 //Tìm chỉ số ô đen sau khi shuffle  blackId
-let blackId = null;
 for (let i = 0; i < numbers.length; i++) {
   if (shuffled[i].number === "") {
     blackId = i;
